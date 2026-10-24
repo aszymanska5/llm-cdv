@@ -4,6 +4,14 @@ from chunker import chunk_text
 
 
 class ChunkTextTests(unittest.TestCase):
+    def test_examples_from_colab_table(self):
+        self.assertEqual(
+            chunk_text("Ala ma kota i psa", 2), ["Ala ma", "kota i", "psa"]
+        )
+        self.assertEqual(chunk_text("Ala ma", 2), ["Ala ma"])
+        self.assertEqual(chunk_text(" Ala ma\nkota ", 2), ["Ala ma", "kota"])
+        self.assertEqual(chunk_text("", 3), [])
+
     def test_splits_into_chunks_of_max_words(self):
         self.assertEqual(
             chunk_text("one two three four five", 2),
